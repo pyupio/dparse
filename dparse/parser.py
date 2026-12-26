@@ -413,11 +413,11 @@ class SetupCfgParser(Parser):
         parser = ConfigParser()
         parser.read_string(self.obj.content)
         for section in parser.sections():
-            if section.name == 'options':
+            if section == 'options':
                 options = 'install_requires', 'setup_requires', 'test_require'
                 for name in options:
                     if parser.has_option('options', name):
-                        content = section.get('options', name)
+                        content = parser.get('options', name)
                         self._parse_content(content)
             elif section == 'options.extras_require':
                 for _, content in parser.items('options.extras_require'):

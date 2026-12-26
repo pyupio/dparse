@@ -21,6 +21,32 @@ def test_requirements_with_invalid_requirement():
     assert len(dep_file.dependencies) == 0
 
 
+def test_setup_cfg_dependencies():
+    content = """[metadata]
+name = demo
+[options]
+install_requires =
+    requests>=2
+    flask==3
+setup_requires = pytest>=8
+[options.extras_require]
+dev =
+    black
+"""
+
+    dep_file = parse(content, file_type=filetypes.setup_cfg)
+
+    assert [
+        (dependency.name, str(dependency.specs))
+        for dependency in dep_file.dependencies
+    ] == [
+        ("requests", ">=2"),
+        ("flask", "==3"),
+        ("pytest", ">=8"),
+        ("black", ""),
+    ]
+
+
 def test_tox_ini_with_invalid_requirement():
 
     content = "[testenv]" \
